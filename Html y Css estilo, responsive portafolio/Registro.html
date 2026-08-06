@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Samuel Toro</title>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/register.css">
+</head>
+<header id="fila">
+
+	<div class="logo">
+		<a href="index.html"><img src="img/Logo/logo_transparent.png" alt="Logo" 
+			width="250px", height="150px"
+		</a>
+		
+	</div>
+	<div class="texto">
+		<ul class="menu">
+			<li><a href="index.html">Inicio</a></li>
+				<li><a href="Portafolio/acerca de mi.html" target="blank">Acerca de mí</a></li>
+					<li><a href="Ejercicios.html">Ejercicios</a>
+						<ul>
+							<li><a href="Ejercicio_1.html" target="blank">Ejercicio 1</a></li>
+							<li><a href="">Sin Asignar</a></li>
+							<li><a href="">Sin Asignar</a></li>
+							<li><a href="">Sin Asignar</a></li>
+						</ul>
+
+					</li>
+				<li><a href="Entregables del sistema.html">Entregables del sistema</a></li>
+			<li><a href="Sistema.html">Sistema</a></li>
+		</ul>
+	</div>
+	
+</header>
+
+<body>
+
+
+<section class="inicio">
+
+<div class="izq">
+	<h1>Que el aprendizaje sea lo que guíe tu camino</h1>
+</div>
+
+<div class="login">
+	<form action="logeo_registrado.html" class="form" id="form">
+		<p class="form-titulo">Regístrese</p>
+		<div class="form-input nombre">
+		<label>
+			<input type="text" name="Nombre">
+			<p class="mensajeError"></p>
+			<span>Nombre</span>
+		</label>
+		
+		</div>
+		<div class="form-input apellido">
+			<label>
+				<input type="text" name="Apellido" id="apellido">
+				<p class="mensajeError"></p>
+				<span>Apellido</span>
+			</label>
+		</div>
+		<div class="form-input correo">
+			<label>
+				<input type="mail" name="Correo" id="correo">
+				<p class="mensajeError"></p>
+				<span>Correo Electrónico</span>
+			</label>
+		</div>
+
+		<div class="form-input telefono">
+			<label>
+				<input type="tel" name="Telefono" id="telefono">
+				<p class="mensajeError"></p>
+				<span>Teléfono</span>
+			</label>
+		</div>
+
+		<div class="form-input password">
+			<label>
+				<input type="password" name="Contraseña" id="password">
+				<p class="mensajeError"></p>
+				<span>Contraseña</span>
+			</label>
+		</div>
+		<div class="form-input repeatPassword">
+			<label>
+				<input type="password" name="RepetirContraseña" id="repeatPassword">
+				<p class="mensajeError"></p>
+				<span>Repetir Contraseña</span>
+			</label>
+		</div>
+		<div class="form-termsAndConditions termsAndConditions">
+			<!-- <label>
+				<input type="checkbox" name="termsAndConditions" id="termsAndConditions">
+				<p class="mensajeError"></p>
+				<span>He leído y acepto los </span>
+				<a href="#">Términos y Condiciones</a>
+			</label> -->
+		<input type="checkbox" name="termsAndConditions" id="termsAndConditions">
+		<label for="termsAndConditions">He leído y acepto los </label>
+		<a href="#">Términos y Condiciones</a>
+		<p class="mensajeError"></p>
+		</div>
+		
+		<div class="form-boton">
+			<input type="submit" > Enviar </input>
+		</div>
+		<p class="mensajeCorrecto"></p>
+	</form>
+</div>
+<script src="js/registro.js"></script>
+
+</section>	
+</body>
+</html>

@@ -1,0 +1,360 @@
+
+body{
+	background-image: url(../img/Backgroud-body.jpg);
+	background-size: 100%, 100%;
+	font-family: arial, helvetica;
+
+}
+
+footer{
+
+  display: flex;
+  background-color: black;
+  position: absolute;
+  bottom: 0;
+  width: 99%;
+  height: 75px;
+  color: white;
+  
+
+}
+
+#redes{
+display: flex;
+border-right: 3px solid aquamarine;
+/*margin-right: 100px;*/
+padding-right: 100px;
+padding-left: 100px;
+
+
+
+}
+#redes a{
+	padding: 0;
+	margin: 0 8px;
+	/*padding: 5px 10px;*/
+}
+
+#redes a img{
+	padding-left: 5px;
+	padding-right: 5px;
+	padding-top: 15px;
+
+	
+}
+
+h2{
+	/*padding-left: 100px;*/
+	padding-top: 5px;
+}
+#contacto{
+display: block;
+padding-top: 10px;
+padding-right: 100px;
+padding-left: 100px; 
+/*margin-left: 70px;*/
+
+
+}
+
+#contacto p{
+	margin-top: 0;
+	margin-bottom: 0;
+	text-align: center;
+	
+}
+
+#eslogan {
+	display: flex;
+	margin-left: 100px;
+	border-right: 3px solid aquamarine;
+	/*margin-right: 100px;*/
+	padding-right: 100px;
+}
+
+#eslogan #titulofooter{
+	padding-bottom: 15px;
+}
+
+
+#fila{
+	display: flex;
+	flex-wrap: wrap;
+	/*max-width: 1300px;
+	margin: 0 auto;*/
+	
+
+
+}
+.logo{
+	width: 50%;
+	height: 130px;
+	background-color: black;
+	/*Video*/
+	/*margin: 0 auto;
+	max-width: 1200px;
+	min-height: 5vh;
+	align-items: center;*/
+	
+}
+
+.texto{
+	width: 50%;
+	height: 130px;
+	background-color: black;
+	font-weight: 100;
+	
+
+}
+
+/*Tablet*/
+
+@media screen and (min-width: 768px) and (max-width: 990px){
+
+.logo{
+	width: 100%
+}
+.texto{
+	width: 100%
+}
+}
+
+/*Phone*/
+@media screen and (min-width: 320px) and (max-width: 767px){
+
+.logo{
+	width: 100%
+}
+.texto{
+	width: 100%
+}
+}
+
+img{
+	width: 100%
+	height: 100%;
+	padding-left: 200px;
+}
+
+/* ****************** REALIZANDO EL MENU ****************************/
+.menu{
+	list-style: none;
+	font-size: 16px;
+	margin-top: 55px;
+}
+
+.menu li a{
+	text-decoration: none;
+	color: white;
+	display: inline-block;
+	padding: 15px;
+}
+
+.menu > li{
+	float: left;
+
+}
+
+.menu li a:hover{
+	background-image: linear-gradient(blue, red);
+	
+
+}
+.menu li ul{
+ 	display: none;
+ 	position: absolute;
+ 	min-width: -140px;
+ 	background: black;
+ 	text-decoration: none;
+ 	padding-left: 0px;
+ }
+
+ .menu li:hover > ul{
+ 	display: block;
+ }
+
+/*Body*/
+.inicio{
+	
+	display: flex;
+	
+}
+
+.izq{
+	width: 70%;
+	max-height: 100px;
+	margin: 200px 100px 200px 100px;
+	border-color: white;
+	border-width: 2px;
+	border-style: solid;
+	border-radius: 100px;
+	background: linear-gradient(white,aquamarine);
+	display: inline-block;
+	
+
+}
+
+.login{
+	box-sizing: border-box;
+	width: 30%;
+	/*background: white;*/
+	margin-top: 40px;
+	margin-left: 0px;
+	height: 100%;
+	/*margin: auto;*/
+	padding: 0;
+
+}
+
+.iniciologeado{
+	width: 100%;
+	max-height: 100px;
+	margin: 200px 100px 200px 100px;
+	border-color: white;
+	border-width: 2px;
+	border-style: solid;
+	border-radius: 100px;
+	background: linear-gradient(white,aquamarine);
+	display: inline-block;
+}
+
+ h1{
+ 	font-family: 'Dancing Script', cursive;
+ 	font-size: 32px;
+ 	text-align: center;
+ 	/*padding: 5px,5px,5px,5px;*/
+ 	font-weight: 700;
+
+
+
+ }
+ 
+ .form{
+ 	max-width: 350px;
+ 	max-height: 800px;
+ 	background: linear-gradient(white, aquamarine);
+ 	padding: 30px 50px;
+ 	margin: none;
+
+ }
+
+ .form-titulo{
+ 	font-weight: bold;
+ 	text-align: center;
+ 	margin: 0;
+ 	font-size: 30px;
+ 	padding-bottom: 20px;
+ 	letter-spacing: 3px;
+ }
+
+.form-input label{
+display: block;
+margin-top: 10px;
+font-size: 15px;
+color:#808080;
+}
+
+.form-input input{
+	width: 100%;
+	border-style: none;
+	outline: none;
+	background: none;
+	border-bottom: 2px solid #808080;
+}
+
+.form-input input:focus + p + span{
+font-weight: bold;
+color: black;
+}
+
+.form-termsAndConditions label{
+	color: #808080;
+}
+
+.form-termsAndConditions{
+	margin-top: 30px;
+	margin-bottom: 20px;
+}
+
+.form-termsAndConditions input:focus + label{
+	color: black;
+	font-weight: bold;
+}
+
+.form-boton input{
+	background: black;
+	color: white;
+	padding: 10px 50px;
+	font-size: 20px;
+	margin: auto;
+	display: block;
+	margin-top: 40px;
+}
+
+.form-boton input:hover{
+	background: #ffff;
+	color: #000;
+	border: none;
+}
+
+.olvidoSuContraseña {
+	display: inline-block;	
+}
+
+.registrese {
+	display: inline-block;
+	margin: 0;
+	margin-left: 87px;
+
+}
+
+.olvidoSuContraseña a {
+	text-decoration: none;
+	color: black;
+	outline: none;
+}
+
+.registrese a {
+	text-decoration: none;
+	color: black;
+	outline: none;
+}
+
+.olvidoSuContraseña a:hover {
+	
+	text-decoration: underline;
+	
+}
+
+.registrese a:hover {
+	text-decoration: underline;
+}
+
+.mensajeError{
+	color: red;
+	margin-top: 0px;
+	font-size: 12px;
+	font-weight: bold;
+	letter-spacing: 1px;
+}
+
+.mensajeCorrecto{
+	text-align: center;
+	font-weight: bold;
+
+
+}
+
+.invalid {
+	border: solid 1px black;
+	box-shadow: 0 0 10px black;
+
+}
+ @font-face{
+ 	font-family: Dancing_Script;
+ 	src: url(../Dancing_Script/DancingScript-VariableFont_wght.ttf);
+ }
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+</style>

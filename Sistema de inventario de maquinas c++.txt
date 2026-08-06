@@ -1,0 +1,1577 @@
+#include <stdio.h> // Biblioteca estándar de entrada/salida. Si quieres usar printf y scanf
+#include <stdlib.h>/* la librería stdlib.h es necesaria para que "system" funcione */
+#include <windows.h>
+#include <string.h>
+#include <ctime>
+#include <time.h> //Libreria que contiene las funciones de tiempo del sistema. 
+#include <conio.h>
+/*
+Samuel Toro - 31784010 - 
+Yendri fuentes - 
+Milagros Caruto - Seccion I20112- Algoritmica y programacion
+Repaso
+
+DESCRIPCIÓN DE ACTIVIDADES	NOTAS	NOTAS ASIGNADA
+Menú principal 			4	4
+Opccion				4	4
+Entrada				4	4
+Salida 				3	3
+Defaul				2	2
+Case				3	3
+Total				20	20
+
+
+DESCRIPCIÓN DE ACTIVIDADES	NOTAS	NOTAS ASIGNADA
+Portada				3,0	3,0
+Entrada de pago			3,0	3,0
+Salida de datos			4,0	3,0
+Menú principal 			4,0	4,0
+Salida 				2,0	2,0
+Defaul				2,0	2,0
+Case				2,0	2,0
+Total				20,0	19,0
+
+
+
+*/
+
+
+int x, y;
+// FECHA DEL SISTEMA
+int dia,mes,anio;
+//  HORA DEL SISTEMA
+int Hor,Min,Sec;
+// PRODUCTOS A REGISTRAR
+int productos;
+int ver, hor;
+//char maquina[15];
+
+//Obtener fecha y Hora
+void fecha() 
+{ 
+    time_t current_time; 
+    struct tm *local_time; 
+    time ( &current_time ); 
+#if _MSC_VER 
+    localtime_s(localTM, localTime); 
+    anio = local_time.tm_year + 1900; // Años transcurridos desde 1900 
+    mes = local_time.tm_mon + 1; // Número del mes (0-11) 
+    dia = local_time.tm_mday; // Día del mes (1-31) 
+    Hor = local_time.tm_hour; // Horas desde medianoche (0-23) 
+    Min = local_time.tm_min; // Minutos pasados de la hora (0-59) 
+    Sec = local_time.tm_sec;// Segundos pasados del minuto (0-61) 
+#else 
+    local_time = localtime(&current_time); 
+    anio = 1900 + local_time->tm_year; // Años transcurridos desde 1900 
+    mes = 1 + local_time->tm_mon;  // Número del mes
+    dia = local_time->tm_mday; // Día del mes
+    Hor = local_time->tm_hour; //Horas   
+    Min = local_time->tm_min; // Minutos  
+    Sec = local_time->tm_sec; // Segundos 
+ 
+#endif 
+}
+
+//FUNCION GOTOXY(X,Y)
+void gotoxy(int x,int y){  
+      HANDLE hcon;  
+      hcon = GetStdHandle(STD_OUTPUT_HANDLE);  
+      COORD dwPos;  
+      dwPos.X = x;  
+      dwPos.Y= y;  
+      SetConsoleCursorPosition(hcon,dwPos);  
+ }
+
+//Acceso
+ int poblacion;    	//Cantidad de usuarios ingresados al sistema  
+ char Usuario[8]; 	//Usuario del sistema
+ int Nivel;			//Nivel de acceso al sistema 
+ char clave[10];	//Clave de identidad del usuario del sistema
+ int Cedula_a;		//Cedula de identidad del usuario del sistema
+ int cc;			//Contador de cantidad de usuarios ingresados al sistema
+ char Relleno[8]="****";  //Usuario blanco
+ int Bandera;		//indicador actividad  
+ int cedula;		//cedula de identidad del usuario
+ //*************************************************************************
+ 
+
+struct estructura { //Arreglo o conjunto
+    char maquina[15];
+    char pantalla[18];
+    char teclado[12];
+    char mouse[8];
+    int anio;           //Año de nacimiento
+    int mes;            //Mes de nacimiento
+   	int dia;           // día de nacimiento
+    
+    //Auditoria
+	char usuario[8];//Usuario que ingreso
+	char usuarioM[8];//Usuario Modificador
+	char usuarioE[8];//Usuario eliminador
+	
+	//Fecha de ingreso
+    int fid; //Dia en que ingreso el usuario
+    int fim; //Mes en que ingreso el usuario
+    int fia; //Anio en que ingreso el usuario
+    
+    //Fecha de Modificacion
+    int FMdia; //Dia en que se modifico
+    int FMmes; //Mes en que se modifico
+    int FManio;//Anio en que se modifico
+    
+    //Fecha de eliminacion
+    int FEdia;//Dia de eleminacion
+    int FEmes;//Mes de eliminacion
+    int FEanio;//anio de eliminacion
+    
+}	personal;
+
+struct acceso {
+	char creador_Usuario[8];	//Usuarios del sistemas
+	char clave[10]; 			//Clave de identidad del usuarios del sistemas
+	int Cedula;					//Cedula de identidad del usuarios del sistemas
+	int Nivel;					//Nivel de acceso al sistema 
+	
+}; 
+  acceso *puntero = new acceso[40];
+
+
+
+void Ent()
+  {
+ poblacion=4;//cantidad de usuarios
+  // Nivel=4;   I, C, M, E y Administrador     Nivel=1    I y C          Nivel=2         I, C y M     
+// Nivel=3         I, C, M, E     
+ strcpy(puntero[0].creador_Usuario,"ADMIN");//  Copia strcpy(destino, origen)
+ strcpy(puntero[0].clave,"ADMIN");//  Copia strcpy(destino, origen)
+ puntero[0].Nivel=4; //Nivel  I, C, M, E y Administrador
+ puntero[0].Cedula=16123123;
+
+ strcpy(puntero[1].creador_Usuario,"ALUMNO");//  Copia strcpy(destino, origen)
+ strcpy(puntero[1].clave,"ALUMNO");//  Copia strcpy(destino, origen)
+ puntero[1].Nivel=3; //Nivel  I, C, M y E 
+ puntero[1].Cedula=1234587;
+
+strcpy(puntero[2].creador_Usuario,"CLASE");//  Copia strcpy(destino, origen)
+ strcpy(puntero[2].clave,"CLASE");//  Copia strcpy(destino, origen)
+ puntero[2].Nivel=2;//Nivel  I, C y M   
+ puntero[2].Cedula=87654321;
+
+strcpy(puntero[3].creador_Usuario,"USUARIO");//  Copia strcpy(destino, origen)
+ strcpy(puntero[3].clave,"UNO");//  Copia strcpy(destino, origen)
+ puntero[3].Nivel=1;//Nivel  I y C
+ puntero[3].Cedula=12000000;
+
+ /*
+ strcpy(puntero[1].creador_Usuario,"  ");//  Copia strcpy(destino, origen)
+ strcpy(puntero[1].clave," ");//  Copia strcpy(destino, origen)
+ puntero[1].Nivel=;
+ puntero[1].Cedula=
+  */
+ 
+ 
+}   
+   
+void cuadro(int x1, int y1, int x2, int y2){
+    int i;
+   	for (i=x1;i<x2;i++){	
+		gotoxy(i,y1);printf("Ä") ; //linea horizontal superior 
+		gotoxy(i,y2);printf("Ä") ; //linea horizontal inferior
+    }
+
+    for (i=y1;i<y2;i++){	
+		gotoxy(x1,i);printf("³") ; //linea vertical izquierda
+		gotoxy(x2,i);printf("³") ; //linea vertical derecha
+    }
+    
+    gotoxy(x1,y1); printf("Ú"); 
+    gotoxy(x1,y2); printf("À");
+    gotoxy(x2,y1); printf("¿");
+    gotoxy(x2,y2); printf("Ù");
+}    
+
+//************************PROCEDIMIENTO VERIFICACIÓN  DE DATOS*************************************   
+void existe_per();   
+
+//**********PROCEDIMIENTO MODIFICARDE DE DATOS ******** 
+   
+void modi_per();   
+   
+// Pantalla de validacion usuario y clave   
+void Pantalla_Acceso()  
+{
+int cont; //contador de letras clave enmascarar   
+int con=1; //contador de  clave erradas 
+char opc,c;
+ //ACTIVACIÓN DE DATOS USUARIOS 
+Ent();
+ 
+x=10;	
+y=10;
+ Nivel=0;
+ cuadro(2,2,78,24); 
+ cuadro(5,5,70,21); 
+  system("color 8A");   
+  
+			 fecha();
+			 /*x es para la posicion en horizontal y Y para el vertical*/
+	y=y+2;    
+gotoxy(x,y);
+	printf( "PANTALLA DE VALIDACI\340N  DE USUARIO " );	 
+	y=y+2;    
+gotoxy(x,y);
+	printf("  Usuario : " );
+	scanf("%s", Usuario);
+	strupr( Usuario);	
+	
+	for(cc=0;cc<poblacion;cc++)
+	{
+
+	
+		if( (strcmp( puntero[cc].creador_Usuario,Usuario)==0)){
+			   
+ /*x es para la posicion en horizontal y Y para el vertical*/
+	y=y+2;    
+gotoxy(x,y);
+ 		   Nivel=puntero[cc].Nivel;//  (destino =  origen)	
+		   printf("  Clave : " );
+			Cedula_a=puntero[cc].Cedula;
+		   cont=0;
+		   
+		   do{
+	//ingreso clave mascara
+		   	fflush(stdin);  	
+			c=getch();
+		   	printf("#");
+	   	   clave[cont]=c;
+		   	cont++;
+			}while(c!=13);// mientras no sea enter
+			clave[cont-1]='\0';	
+			strupr(clave);
+			
+			if((strcmp(puntero[cc].clave,clave)==0)){
+			 Nivel=puntero[cc].Nivel;//  (destino =  origen)
+			 con++;
+		}
+		else
+		{	
+			do{
+				
+	y=y+2;
+	gotoxy( x,y);
+	printf( " Ratifique Clave  : " );
+	gotoxy( x+25,y);	
+	fflush(stdin); 
+	cont=0;
+	do{
+		c=getch();
+		printf("*");
+		clave[cont]=c;
+		cont++;
+	}while(c!=13);// mientras no sea enter
+                clave[cont-1]='\0';	
+	strupr(clave);
+	if( (strcmp(puntero[cc].clave,clave)!=0)){
+	Nivel=0;
+	}
+		else
+	{
+		con=4;
+	Nivel=puntero[cc].Nivel;
+	}
+	fflush(stdin);
+	con++;	
+	}while(con<3);
+		
+	}
+		   
+  }
+}
+						 
+					
+ }    
+ 
+
+//Deben ejecutar los ejecutar los void dentro menu principal
+void ingresar(){
+system("cls");	
+system("color 8A");	
+fecha();
+gotoxy(60,4);
+printf( "Fecha:%3i/%3i/%5i",dia,mes,anio );
+gotoxy(60,2);
+printf( "Hora: %3i:%3i",Hor,Min );
+
+char opc2;
+y=10;	
+x=10;
+  
+/*x es para la posicion en horizontal y Y para el vertical*/
+gotoxy(x,y);
+y=y+2;
+  FILE *archivo_U1; 
+
+archivo_U1 = fopen("Maquinas.txt","a");
+       if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito            
+           printf("  Error de apertura del archivo Acceso. ");
+                      y=y+2;
+                      gotoxy(x,y);
+
+		system("pause");
+
+           	exit( 1 );
+          
+           }
+else {  
+y=y+2;
+gotoxy(x,y);
+printf("\250Desea ingresar datos de las maquinas ? (s/n): ");
+fflush(stdin);// vacia el bufer de teclado
+scanf("%c",&opc2);
+		    
+if (( opc2 == 's') || ( opc2 == 'S')){
+system ("cls");
+cuadro(2,2,78,24); 
+y=5;	
+x=10;
+gotoxy(x+10, y);
+printf(" DATOS DE LA MAQUINA");
+y=y+2;
+gotoxy(x,y);       	
+printf( "Codigo de la maquina (15 exacto): " );
+scanf("%s",personal.maquina);
+fflush(stdin); // vacia el bufer de teclado
+y=y+1;
+gotoxy(x,y);  
+printf( "Codigo de la pantalla (18 exacto): " );
+scanf("%s",personal.pantalla);
+//strupr(personal.pantalla);
+fflush(stdin);
+y=y+1;
+gotoxy(x,y);
+printf( "Codigo del teclado (12 exacto): " );
+scanf("%s",personal.teclado );
+//strupr(personal.teclado );
+fflush(stdin);
+y=y+1;
+gotoxy(x,y);    	
+printf( "Codigo del mouse (8 exacto):  " );
+scanf("%s",personal.mouse);
+fflush(stdin);
+y=y+1;
+gotoxy(x,y);
+fecha();//PROCEDIMIENTgO OBTENER LA FECHA Y HORA DEL SISTEMA
+personal.anio=anio; // se asigna el año de la maqiuna
+
+do{
+	y=y+1;
+    gotoxy(x,y);	
+	printf( " Mes: ");
+	scanf( "%i",&personal.mes);
+	if(personal.mes<=0||personal.mes>=13)
+	{	y=y+1;
+    gotoxy(x,y);
+	printf( " Mes  no cumple con los parametro %d",personal.mes );
+	}
+}while(personal.mes<=0||personal.mes>=13);
+
+do{
+	y=y+1;
+    gotoxy(x,y);
+	printf( " Dia: ");
+ 	scanf( "%i",&personal.dia );
+ 	if(personal.dia<=0||personal.dia>=32)
+	{
+	y=y+1;
+    gotoxy(x,y);
+	printf( " Dia  no cumple con los parametro %d ",personal.dia );
+	y=y+1;
+    gotoxy(x,y);
+		}
+	}while(personal.dia<=0||personal.dia>=32);
+	
+// system("cls"); 
+	strcpy(personal.usuario,Usuario);//  Copia strcpy(destino, origen)
+	strcpy(personal.usuarioM,Relleno);//  Copia strcpy(destino, origen)
+	strcpy(personal.usuarioE,Relleno);//  Copia strcpy(destino, origen)	
+	fecha();
+		
+	personal.fia=anio;
+	personal.fid=dia;
+	personal.fim=mes;
+	fprintf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	personal.anio,personal.mes,personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	personal.fia,personal.fim,personal.fid,personal.FManio,personal.FMmes,personal.FMdia,personal.FEanio,personal.FEmes,personal.FEdia);	//Envia la informacion al archivo		y=y+1;
+    		
+	y=y+3;
+	gotoxy(x,y); 
+	printf( "LOS DATOS FUERON ALMACENADOS EXITOSAMENTE " );
+	y=y+1;
+	gotoxy(x,y);  
+	system("pause");
+	   	}
+	else if (( opc2 == 'n') || ( opc2 == 'N')){// Selecciono (N n ) se cierra el archivo  personal.txt
+	y=y+1;
+    gotoxy(x,y);	
+	if (fclose(archivo_U1)!= 0)
+		
+	printf( "Problemas al cerrar el fichero" );	
+				
+	   		
+	  
+		}
+	else// Selecciono cualquier otra opcion se cierra el archivo  personal.txt
+		{
+			 
+	if (fclose(archivo_U1)!= 0)
+	printf( "Problemas al cerrar el fichero" );
+				
+			
+		}
+		}
+	   	y=y+1;
+    	gotoxy(x,y);
+	 if (fclose(archivo_U1)!= 0)
+		printf( "Problemas al cerrar el fichero" );
+		
+		y=y+1;
+    	gotoxy(x,y);  
+	  
+}
+//*****************************************************   
+void mostrar(){
+char opc2;
+system("color 8A");	
+y=5;	
+x=10;
+system ("cls");
+  FILE *archivo_U1;         
+      
+    archivo_U1 = fopen("Maquinas.txt","r");
+    if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito 
+	y=y+2;
+    gotoxy(x,y);           
+    printf("  Error de apertura del archivo Acceso. ");
+    y=y+1;    
+	gotoxy(x,y);
+	system("pause");
+        exit( 1 );
+          
+           }
+    else {  
+	   	fseek(archivo_U1,0,0);//ubico el puntero en la primera posicion 	
+	   	while (feof(archivo_U1) == 0){	
+			   	
+	     
+	  
+	////Leer la informacion al archivo
+	fscanf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+    cuadro(2,2,78,24); 
+	gotoxy(x+10, y);
+    printf(" CONSULTA DE TODOS DATOS");	
+	y=y+3;
+    gotoxy(x,y);
+	printf( "Maquina : %s ",personal.maquina );
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Pantalla : %s ",personal.pantalla);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Teclado: %s ",personal.teclado);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Mouse:   %s ",personal.mouse);	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o: %5d ",personal.anio  );
+	gotoxy(x+15,y);	
+	printf( "Mes: %3d ",personal.mes );
+    gotoxy(x+25,y);
+	printf( "Dia: %3d ",personal.dia);
+	y=y+2;
+    gotoxy(x,y);
+	system("pause");
+	if  (feof(archivo_U1) != 0){// final de archivo
+		y=y+1;
+    	gotoxy(x,y);
+		printf( "fin ");
+		y=y+1;
+    	gotoxy(x,y);
+		system("pause");
+	}
+	else{
+		system ("cls");
+		y=5;	
+ 		x=10;
+		cuadro(2,2,78,24); 
+			
+		}
+	
+		}
+	
+	}
+	    	
+	    if (fclose(archivo_U1)!= 0)//cierra el archivo  personal.txt
+				printf( "Problemas al cerrar el fichero\n" );	
+	   
+	   }
+//***********************************************************
+  
+void mostrar_maq_Una(){
+ 
+char opc2;
+Bandera=0;
+y=3;	
+x=10;
+system ("cls");
+  FILE *archivo_U1;         
+    
+    archivo_U1 = fopen("Maquinas.txt","r");
+    if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito 
+	y=y+2;
+    gotoxy(x,y);           
+    printf("  Error de apertura del archivo Acceso. ");
+    y=y+1;    
+	gotoxy(x,y);
+	system("pause");
+
+    exit( 1 );
+          
+           }
+    else { 
+	cuadro(2,2,78,25);  
+    y=y+2;
+    gotoxy(x,y);       	
+	printf( "Codigo de la maquina  : " );
+	scanf( "%s",personal.maquina);
+	fflush(stdin); // vacia el bufer de teclado
+	
+	fseek(archivo_U1,0,0);//ubico el puntero en la primera posicion 	
+	while (feof(archivo_U1) == 0){		
+	     
+	  	
+	////Leer la informacion al archivo
+	fscanf(archivo_U1,"%15s %18s %12s %8s%4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+     if( (strcmp( personal.maquina,personal.maquina)==0)){
+     	system ("cls");
+     	y=3;	
+ 		x=10;
+       Bandera=1; 
+	 cuadro(2,2,78,25); 
+	  y=y+2;
+    gotoxy(x,y);       	
+	printf( " Codigo de la maquina:  %15s", personal.maquina );
+	gotoxy(x+10, y);
+	y=y+2;
+    gotoxy(x,y);
+    printf(" CONSULTA DE DATOS");	
+	y=y+2;
+    gotoxy(x,y);
+	printf( "Maquina : %15s ",personal.maquina );
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Pantalla : %18s ",personal.pantalla);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Teclado : %12s  ",personal.teclado);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Mouse :   %12s  ",personal.mouse );	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o: %5d ",personal.anio  );
+	gotoxy(x+15,y);	
+	printf( "Mes: %3d ",personal.mes );
+    gotoxy(x+25,y);
+	printf( "Dia: %3d ",personal.dia);
+	y=y+2;
+    gotoxy(x,y);
+	system("pause");
+	if ( (Bandera==1)) {
+		system ("cls");
+		y=3;	
+ 		x=10;
+		cuadro(2,2,78,25);
+	}
+
+  }
+	
+	
+		}
+	
+	}
+	    if  ((feof(archivo_U1) != 0)&&(Bandera==0)){// final de archivo
+	    y=12;	
+ 		x=10;
+		cuadro(2,2,78,25); 
+		y=y+1;
+    	gotoxy(x,y);
+		printf( "NO EXISTE LA MAQUINA ");
+		y=y+1;
+    	gotoxy(x,y);
+		system("pause");
+	}	
+	    if (fclose(archivo_U1)!= 0)//cierra el archivo  personal.txt
+				printf( "Problemas al cerrar el fichero\n" );	
+	   
+	   }  
+  
+  
+void elimi_per();  
+
+//**************************** AUDITORIA  **********************************************
+//**********PROCEDIMIENTO MOSTRAR DATOS DE AUDITORIA ******** 
+void Historico_per();
+
+//**********PROCEDIMIENTO MOSTRAR UN  DATOS DE AUDITORIA ******** 
+void Historico_per_Una();
+ /*  *********** MENU  AUDITORIA ******************/           
+void AUDITORIA();
+
+//****************MENU***********************
+ int main(){
+ 	system("color 8A");
+ 	system("title Inventario de maquinas");
+	x=10;y=5;
+	gotoxy(x,y);
+	printf(" Rep\243blica Bolivariana de Venezuela");
+	
+	y=y+2;
+	gotoxy(x,y);
+	printf(" Inventario de Maquinas");
+	y=y+5;
+	gotoxy(y,x);
+	printf("							Samuel Toro");
+	y=y+0;
+	gotoxy(x,y);
+	printf("							Yendri Fuentes");
+	y=y+2;
+	//gotoxy(x,y);
+	/*printf("							Milagro Carutos");
+	y=y+2;*/
+	gotoxy(x,y);
+	printf("							I20112");
+	y=y+5;
+	gotoxy(x,y);
+	system("pause");
+	system("cls");
+//Declaracion de cabezera para utilizar el posicionamiento 
+int opc,s=1;
+	
+		Pantalla_Acceso() ;
+  if (Nivel==0){
+		y=y+2;    
+	gotoxy(x,y);
+	printf("!!!!!!!! Error en Usuario o Clave !!!!!!!! " );
+	y=y+1;    
+	gotoxy(x,y);
+	system("pause");
+    return 0;
+
+	}
+    while(s<=5){
+    
+ 		
+ system ("cls");
+ cuadro(2,2,78,24); 
+y=3;
+	/*x es para la posicion en horizontal y Y para el vertical*/
+y=y+1;    
+	gotoxy(50,y);	
+	system("(color 8A)");
+    fecha();
+	printf( "Caracas, %3i / %3i /  %5i",dia,mes,anio );
+x=10;
+y=y+2;	
+	gotoxy(x,y);
+ 
+printf (" *********** Menu de Opciones *****************");  
+	x=20;
+  y=y+2;
+	gotoxy(x, y);
+    printf(" Ingresar maquinas         Opci\242n 1");
+    y=y+2;
+	gotoxy(x, y);
+    printf(" Mostrar maquinas          Opci\242n 2");
+    y=y+2;
+	gotoxy(x, y);
+    printf(" Mostrar una maquina       Opci\242n 3");
+    y=y+2;
+	gotoxy(x, y);
+    printf(" Modificar una maquina     Opci\242n 4");
+    y=y+2;
+	gotoxy(x, y);
+	printf(" Eliminar una maquina      Opci\242n 5");
+    y=y+2;
+	gotoxy(x, y);
+    printf(" Salir                     Opci\242n 6");
+	if ( Nivel==4) {
+    	y=y+2;
+	gotoxy(x, y);
+    printf(" Auditoria                 Opci\242n 7"); }  
+    y=y+2;
+	gotoxy(x, y);
+	 printf("  Ingresar una opci\242n:  ");
+        scanf("%i",&opc);
+ 	switch(opc)
+        {
+            case 1:
+            	ingresar();
+                break;
+            case 2:
+            mostrar();
+               
+                break;
+                case 3:
+            mostrar_maq_Una();
+               
+                break;
+                case 4:
+           if (Nivel==2|| Nivel==3 || Nivel==4) {
+		      	
+            modi_per();
+             }  
+			 else {
+			 	 x=20;
+   				y=y+2;
+   				gotoxy(20,y);
+                printf("NO TIENE ACCESO ");
+                x=20;
+   				y=y+1;
+   				gotoxy(20,y);
+                system("pause");
+			 } 
+                break;
+                case 5:
+           if ( Nivel==3 || Nivel==4) {
+		      	
+            elimi_per();
+             }  
+			 else {
+			 	 x=20;
+   				y=y+2;
+   				gotoxy(20,y);
+                printf("NO POSEE EL NIVEL DE ACCESO PARA ESTA OPERACI\340N  ");
+                x=20;
+   				y=y+1;
+   				gotoxy(20,y);
+                system("pause");
+			 } 
+                break;
+            case 6:
+            	y=y+1;	
+				gotoxy(20,y);
+                printf("Salir ");
+                y=y+1;	
+				gotoxy(20,y);
+                printf(" Fin de Proceso ");
+                y=y+1;	
+				gotoxy(20,y);
+               system("pause");
+               return 0;
+                break;
+                case 7:
+           if ( Nivel==4) {
+		      	
+            AUDITORIA();
+             }  
+			 else {
+			 	 x=20;
+   				y=y+2;
+   				gotoxy(20,y);
+                printf("NO POSEE EL NIVEL DE ACCESO PARA ESTA OPERACI\340N  ");
+                x=20;
+   				y=y+1;
+   				gotoxy(20,y);
+                system("pause");
+			 } 
+                break;
+ 
+            default:
+            x=20;
+   			y=y+2;	
+			gotoxy(x,y);
+            printf("Opcion no disponible");
+            x=20;
+   			y=y+2;	
+			gotoxy(x,y);
+                system("pause");
+                break;
+        }
+    }
+}
+
+
+
+void existe_per()
+{
+ 
+char opc2;
+Bandera=0;	// Bandera 0 no existe ese registro, Bandera 1 existe ese registro
+y=3;	
+y=3;	
+ x=10;
+system ("cls");
+  FILE *archivo_U1;         
+      
+       archivo_U1 = fopen("Maquinas.txt","r");
+       if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito 
+	   	y=y+2;
+      gotoxy(x,y);           
+           printf("  Error de apertura del archivo Acceso. ");
+           	y=y+1;    
+		gotoxy(x,y);
+		system("pause");
+
+           	exit( 1 );
+          
+           }
+       else { 
+	    cuadro(2,2,78,25);  
+       y=y+2;
+            gotoxy(x,y);       	
+	 printf( " Maquina : " );
+	scanf( "%s",personal.maquina );
+	fflush(stdin); // vacia el bufer de teclado
+	
+	   	    fseek(archivo_U1,0,0);//ubico el puntero en la primera posicion 	
+	   		while (feof(archivo_U1) == 0){		
+	     
+	////Leer la informacion al archivo
+		fscanf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+     if(strcmp(personal.maquina,personal.maquina)==0){   // 	if (strcmp(Acceso.Usuario,Usuario1)==0){  ////Comparación con caracteres
+     	system ("cls");
+     	  
+       Bandera=1; 
+
+ 		 }
+	
+		}
+	
+	}
+
+	    if (fclose(archivo_U1)!= 0)//cierra el archivo  personal.txt
+				printf( "Problemas al cerrar el fichero personal " );	
+	   
+}
+
+
+
+//************************************************
+
+//**********PROCEDIMIENTO MODIFICAR DE DATOS ******** 
+   
+ void modi_per()
+ 
+{
+ 
+   char opc,opc2;
+         
+       FILE *archivo_U1; 
+	   FILE *archivo_U2;        
+       archivo_U1 = fopen("Maquinas.txt","r");
+       if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito  
+	   y=y+2;
+    	gotoxy(x,y);          
+           printf("  Error de apertura del archivo. ");
+           	exit( 1 );
+          
+           }
+       else {  
+       archivo_U2 = fopen("temporal.txt","w");
+       if (archivo_U2 == NULL){      //NULL   archivo NO  fue  abierto con éxito
+	        y=y+2;
+    		gotoxy(x,y);       
+           printf("  Error de apertura del temporal. ");
+           y=y+2;
+    		gotoxy(x,y);
+           if (fclose(archivo_U1)!= 0)
+			printf( "Problemas al cerrar el maquinas" );
+           	exit( 1 );
+          
+           }
+				
+		system("cls");
+		y=3;	
+ 		x=10;
+		Bandera=0;
+		y=y+2;
+    	gotoxy(x,y); 
+		 printf( " Modificaci\242n de datos " ); 
+	     existe_per();
+		 if(Bandera!=1)  
+		 {
+		 	y=y+2;
+    		gotoxy(x,y);
+		 	printf( " No existe la maquina" );
+		 	y=y+2;
+    		gotoxy(x,y);
+			system("pause");
+			y=y+2;
+    		gotoxy(x,y);
+		 	if (fclose(archivo_U1)!= 0)
+			printf( "Problemas al cerrar el maquinas" );
+			if (fclose(archivo_U2)!= 0)
+			printf( "Problemas al cerrar el temporal\n" );
+			return;		
+		 }
+		 system("cls");
+		fseek(archivo_U1,0,0);//ubico el puntero en la primera posicion 	        
+            while (feof(archivo_U1) == 0){	
+            
+           //busqueda del cedula a modificar
+			////Leer la informacion al archivo
+		fscanf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+		cuadro(2,2,78,25);		 			   
+		y=3;	
+ 		x=10;
+		y=y+2;
+    	gotoxy(x,y); 	
+		if(strcmp(personal.maquina,personal.maquina)==0 ){  // 	if (strcmp(Acceso.Usuario,Usuario1)==0){  ////Comparación con caracteres
+		//	y=y+2;
+    	//	gotoxy(x,y); 
+			printf( " Modificaci\242n de datos " ); 
+			y=y+2;
+    		gotoxy(x,y); 	
+			printf( "Codigo de la maquina :%s ",personal.maquina );
+			y=y+2;
+    		gotoxy(x,y); 	
+			
+		/*    printf("\250Desea modificar Maquina continuar? (s/n): ");
+	        fflush(stdin);// vacia el bufer de teclado
+			scanf("%c",&opc2); 
+			if (( opc2 == 's') || ( opc2 == 'S')){
+	       		fflush(stdin); // vacia el bufer de teclado
+	       		y=y+2;
+    			gotoxy(x,y); 	
+				printf( " Maquina (15 caracteres maximo ): " );
+				gets(personal.maquina);
+				strupr(personal.maquina);	
+			}  */
+				y=y+2;
+    			gotoxy(x,y); 	
+				
+				printf("\250Desea modificar Pantalla continuar? (s/n): ");
+	           fflush(stdin);// vacia el bufer de teclado
+			    scanf("%c",&opc2); 
+			    
+	        if (( opc2 == 's') || ( opc2 == 'S')){
+	        	y=y+2;
+    			gotoxy(x,y); 	
+
+				printf( " Pantalla (18 caracteres maximo): " );
+   				scanf( "%s",personal.pantalla );
+   				strupr(personal.pantalla );
+    
+			}
+				y=y+2;
+    			gotoxy(x,y); 	
+
+				printf("\250Desea modificar Teclado continuar? (s/n): ");
+	           fflush(stdin);// vacia el bufer de teclado
+			    scanf("%c",&opc2); 
+			     
+	        if (( opc2 == 's') || ( opc2 == 'S')){
+				y=y+2;
+    			gotoxy(x,y); 	
+
+				printf( " Teclado :  " );
+   				scanf( "%s",personal.teclado);
+			}
+			
+			y=y+2;
+    		gotoxy(x,y);
+			
+			printf("\250Desea modificar Mouse continuar? (s/n): ");
+	        fflush(stdin);// vacia el bufer de teclado
+			scanf("%c",&opc2); 
+			if (( opc2 == 's') || ( opc2 == 'S')){
+	       		fflush(stdin); // vacia el bufer de teclado
+	       		y=y+2;
+    			gotoxy(x,y); 	
+				printf( " Mouse (8 caracteres maximo ): " );
+				gets(personal.mouse);
+				strupr(personal.mouse);	
+			}
+				Bandera=1;
+				 } 
+		strcpy(personal.usuarioM,Usuario);//  Copia strcpy(destino, origen)
+			
+	 fecha();
+		
+	   personal.FManio=anio;
+	   personal.FMdia=dia;
+	   personal.FMmes=mes;
+		fprintf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	//Envia la informacion al archivo		y=y+1;
+	  			}
+					y=y+2;
+    				gotoxy(x,y); 	
+	
+	  			if (fclose(archivo_U1)!= 0)
+				printf( "Problemas al cerrar el maquina\n" );
+				if (fclose(archivo_U2)!= 0)
+				printf( "Problemas al cerrar el temporal\n" );
+	 		
+	 		/* ............................................................*/
+	  			
+	if(Bandera==1){
+		y=18;
+				y=y+2;
+    	gotoxy(x,y); 
+
+	  // Eliminamos el archivo
+	   if(remove("Maquinas.txt")==0) {
+		
+      //  printf("El archivo fue eliminado satisfactoriamente");
+	 }
+    else{
+
+      printf("No se pudo eliminar el maquina");
+	  	}
+ 	 //rename( nombre_viejo , nombre_nuevo );
+	//         prueba.txt     Ejercicio.txt
+	 
+		 y=y+2;
+    	gotoxy(x,y); 	
+   
+    if(rename("temporal.txt","Maquinas.txt")==0)// Renombramos el archivo
+     {  
+//	 printf("El archivo se renombro satisfactoriamente");
+    	x=18;
+   	//	y=y+2;	
+		gotoxy(x,y);
+		
+    	printf("LOS DATOS SE MODIFICARON SATISFACTORIAMENTE");
+    	y=y+1;    
+		gotoxy(x,y);
+		system("pause");
+	}
+   else{
+   
+        printf("No se pudo renombrar el temporal por maquina");
+		y=y+1;    
+		gotoxy(x,y);
+		system("pause");
+		}
+	
+	return;
+     }
+	//............................................	
+     	}   
+     }
+               
+//**********PROCEDIMIENTO ELIMINAR DE DATOS ******** 
+   
+ void elimi_per()
+ 
+{
+ 
+   char opc,opc2;
+         
+       FILE *archivo_U1; 
+	   FILE *archivo_U2;        
+       FILE *archivo_U3;
+	  
+       archivo_U1 = fopen("Maquinas.txt","r");
+       if (archivo_U1 == NULL){      //NULL   archivo NO  fue  abierto con éxito  
+	   	y=y+2;
+    		gotoxy(x,y);          
+           printf("  Error de apertura de Maquinas ");
+           	exit( 1 );
+          
+           }
+       else {  
+       archivo_U2 = fopen("temporal.txt","w");
+       if (archivo_U2 == NULL){      //NULL   archivo NO  fue  abierto con éxito            
+           printf("\n  Error de apertura del Temporal. ");
+           if (fclose(archivo_U1)!= 0)
+				printf( "Problemas al cerrar el Maquinas" );
+				exit( 1 );
+          
+           }
+	   archivo_U3 = fopen("Historico.txt","a");
+       if (archivo_U3 == NULL){      //NULL   archivo NO  fue  abierto con éxito            
+           printf("\n  Error de apertura del Historico\n\n");
+           if (fclose(archivo_U1)!= 0)
+				printf( "Problemas al cerrar el Maquinas\n" );
+				if (fclose(archivo_U2)!= 0)
+				printf( "Problemas al cerrar el Temporal\n" );
+           	exit( 1 );
+          
+           }
+	   
+
+				
+		system("cls");
+		cuadro(2,2,78,25);	
+		Bandera=0;
+		
+		y=3;	
+ 		x=10;
+		y=y+2;
+    	gotoxy(x,y); 
+    		cuadro(2,2,78,25);	
+		 printf( " Eliminaci\242 n de datos " ); 
+	     existe_per();
+		 if(Bandera!=1)  
+		 {
+		 	y=y+2;
+    		gotoxy(x,y); 
+		 	printf( " No existe la Maquina" );
+		 		y=y+2;
+    		gotoxy(x,y);
+			system("pause");
+		 	if (fclose(archivo_U1)!= 0)
+			printf( "Problemas al cerrar el Maquinas\n" );
+			if (fclose(archivo_U2)!= 0)
+			printf( "Problemas al cerrar el temporal\n" );
+			if (fclose(archivo_U3)!= 0)
+			printf( "Problemas al cerrar el Historico\n" );
+			return;		
+		 }
+		 system("cls");
+			cuadro(2,2,78,25); 
+		y=3;	
+ 		x=10;
+		y=y+2;
+    	gotoxy(x,y);	 	
+	
+			  
+		fseek(archivo_U1,0,0);//ubico el puntero en la primera posicion 	        
+            while (feof(archivo_U1) == 0){	
+            
+           //busqueda del cedula a modificar
+				////Leer la informacion al archivo
+		fscanf(archivo_U1,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);
+	 
+		//Leer la informacion al archivo	   
+				 			   
+			
+		if(strcmp(personal.maquina,personal.maquina)==0 ){   // 	if (strcmp(Acceso.Usuario,Usuario1)==0){  //Comparacion con caracteres
+			
+			
+		    printf("\250Desea eliminar datos continuar? (s/n): ");
+	        fflush(stdin);// vacia el bufer de teclado
+			scanf("%c",&opc2); 
+				if (( opc2 == 's') || ( opc2 == 'S')){
+	       		
+    	fprintf(archivo_U3,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	//Envia la informacion al archivo		y=y+1;
+					Bandera=1;
+			
+				 } 
+				 else
+				  {
+		fprintf(archivo_U2,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	//Envia la informacion al archivo		y=y+1;
+
+				
+		          
+				 }
+				 
+			}
+			else
+			{
+		fprintf(archivo_U2,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	//Envia la informacion al archivo		y=y+1;
+
+			}
+	  			}
+					
+	  			if (fclose(archivo_U1)!= 0)
+				printf( "Problemas al cerrar el Maquinas\n" );
+				if (fclose(archivo_U2)!= 0)
+				printf( "Problemas al cerrar el Temporal\n" );
+	 			if (fclose(archivo_U3)!= 0)
+				printf( "Problemas al cerrar el Historico\n" );
+	 		/* ............................................................*/
+	  			
+	
+	if(Bandera==1){
+	  // Eliminamos el archivo
+	    if(remove("Maquinas.txt")==0) {
+		
+		y=y+2;
+    	gotoxy(x,y);
+        printf("El archivo fue eliminado satisfactoriamente");
+	 }
+    else{
+		y=y+2;
+    	gotoxy(x,y);		
+        printf("No se pudo eliminar el archivo");	}
+ 	 //rename( nombre_viejo , nombre_nuevo );
+	//         prueba.txt     Ejercicio.txt
+	    
+    if(rename("temporal.txt","Maquinas.txt")==0)// Renombramos el archivo
+   
+	{ 	y=y+2;
+    	gotoxy(x,y);
+       printf("El Registro  se Elimino satisfactoriamente");
+	}
+   else{
+       y=y+2;
+    	gotoxy(x,y);
+        printf("No se pudo renombrar el archivo");
+
+		}
+	
+	
+     }
+	//............................................	
+     	}  
+		 y=y+1;    
+		gotoxy(x,y);
+		system("pause"); 
+     	return;
+     }
+     
+//**************************** AUDITORIA  **********************************************
+
+//**********PROCEDIMIENTO MOSTRAR DATOS DE AUDITORIA ******** 
+void Historico_per()
+
+{
+ 
+char opc2;
+y=3;	
+ x=8;
+system ("cls");
+  FILE *archivo_U3;         
+      
+       archivo_U3 = fopen("Historico.txt","r");
+       if (archivo_U3 == NULL){      //NULL   archivo NO  fue  abierto con éxito 
+	   	y=y+2;
+      gotoxy(x,y);           
+           printf("  Error de apertura del archivo Acceso. ");
+           	y=y+2;
+    		gotoxy(x,y);
+           	exit( 1 );
+          
+           }
+       else {  
+	   	    fseek(archivo_U3,0,0);//ubico el puntero en la primera posicion 	
+	   		while (feof(archivo_U3) == 0){	
+			   	
+	     
+	  
+	////Leer la informacion al archivo
+		fscanf(archivo_U3,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+     cuadro(2,2,78,24); 
+	 gotoxy(x+10, y);
+    printf(" CONSULTA DE TODOS DE DATOS AUDITORIA");	
+	y=y+2;
+    gotoxy(x,y);
+	printf( "MAQUINA (15 maximo) : %s ",personal.maquina );
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Pantalla (18 maximo ) : %s ",personal.pantalla);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Teclado (12 maximo): %s  ",personal.teclado);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Mouse (8 maximo):   %s  ",personal.mouse);	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o: %4d ",personal.anio  );
+	gotoxy(x+15,y);	
+	printf( "Mes: %2d ",personal.mes );
+	gotoxy(x+25,y);
+	printf( "Dia: %2d ",personal.dia);
+	y=y+1;
+	 gotoxy(x+10, y);
+    printf(" INGRESO DE DATOS");	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o : %4d ",personal.fia  );
+	gotoxy(x+15,y);
+	printf( "Mes : %2d ",personal.fim  );
+	gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.fid  );
+		y=y+1;
+	gotoxy(x,y);
+	printf( "Usuario : %8s ",personal.usuario);
+	y=y+1;
+	 gotoxy(x+10, y);
+	printf(" MODIFICACI\340N DE DATOS");	
+	y=y+1;
+    gotoxy(x,y);	
+	printf( "A\244o  : %4d ",personal.FManio );
+	gotoxy(x+15,y);	
+	printf( "Mes : %2d ",personal.FMmes );
+    gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.FMdia);
+	y=y+1;
+	gotoxy(x,y);
+	printf( "USUARIO  : %8s ",personal.usuarioM);
+	y=y+1;
+	 gotoxy(x+10, y);
+	printf(" ELIMINACI\340N DE DATOS");
+	y=y+1;
+	gotoxy(x,y);
+	printf( "A\244o  : %4d ",personal.FEanio  );
+	gotoxy(x+15,y);
+	printf( "Mes : %2d ",personal.FEmes  );
+	gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.FEdia);
+		y=y+1;
+	gotoxy(x,y);
+	printf( "USUARIO : %8s ",personal.usuarioE);
+	y=y+2;
+    gotoxy(x,y);
+	system("pause");
+	if  (feof(archivo_U3) != 0){// final de archivo
+		y=y+1;
+    	gotoxy(x,y);
+		printf( "fin ");
+		y=y+1;
+    	gotoxy(x,y);
+		system("pause");
+	}
+	else{
+		system ("cls");
+		y=3;	
+		 x=8;
+		cuadro(2,2,78,24); 
+			
+		}
+	
+		}
+	
+	}
+	    	
+	    if (fclose(archivo_U3)!= 0)//cierra el archivo  personal.txt
+				printf( "Problemas al cerrar el fichero\n" );	
+	   
+	   }
+
+//**********PROCEDIMIENTO MOSTRAR UN  DATOS DE AUDITORIA ******** 
+
+void Historico_per_Una()
+
+{
+ 
+char opc2;
+Bandera=0;
+y=3;	
+ x=8;
+system ("cls");
+  FILE *archivo_U3;         
+      
+       archivo_U3 = fopen("Historico.txt","r");
+       if (archivo_U3 == NULL){      //NULL   archivo NO  fue  abierto con éxito 
+	   	y=y+2;
+      gotoxy(x,y);           
+           printf("  Error de apertura del archivo Acceso. ");
+           	y=y+2;
+    		gotoxy(x,y);
+           	exit( 1 );
+          
+           }
+       else { 
+	    cuadro(2,2,78,25);  
+       y=y+2;
+            gotoxy(x,y);       	
+	 printf( " Maquina : " );
+	scanf( "%s",personal.maquina);
+	fflush(stdin); // vacia el bufer de teclado
+	
+	   	    fseek(archivo_U3,0,0);//ubico el puntero en la primera posicion 	
+	   		while (feof(archivo_U3) == 0){		
+	     
+	  	
+	 
+	  
+	////Leer la informacion al archivo
+		fscanf(archivo_U3,"%15s %18s %12s %8s %4d %2d %2d %8s %8s %8s %4d %2d %2d %4d %2d %2d %4d %2d %2d\n",personal.maquina,personal.pantalla,personal.teclado,personal.mouse, 
+	&personal.anio,&personal.mes,&personal.dia,personal.usuario,personal.usuarioM,personal.usuarioE,
+	&personal.fia,&personal.fim,&personal.fid,&personal.FManio,&personal.FMmes,&personal.FMdia,&personal.FEanio,&personal.FEmes,&personal.FEdia);	
+     if(strcmp(personal.maquina,personal.maquina)==0 ){
+     	system ("cls");
+     	y=3;	
+ 		x=8;
+       Bandera=1; 
+	 cuadro(2,2,78,25); 
+/*	  y=y+2;
+            gotoxy(x,y);       	
+	 printf( " Cedula de Identidad : %i", cedula );
+	 gotoxy(x+10, y);*/
+	 y=y+2;
+    gotoxy(x,y);
+    printf(" CONSULTA DE DATOS");	
+	y=y+2;
+    gotoxy(x,y);
+	printf( "MAQUINA : %15s ",personal.maquina);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Pantalla (18 maximo ) : %s ",personal.pantalla);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Teclado(12 maximo): %s  ",personal.teclado);
+	y=y+1;
+    gotoxy(x,y);
+	printf( "Mouse   %s  ",personal.mouse );	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o: %4d ",personal.anio  );
+	gotoxy(x+15,y);	
+	printf( "Mes: %2d ",personal.mes );
+	
+    gotoxy(x+25,y);
+	printf( "Dia: %2d ",personal.dia);
+	y=y+1;
+	 gotoxy(x+10, y);
+    printf(" INGRESO DE DATOS");	
+	y=y+1;
+    gotoxy(x,y);
+	printf( "A\244o : %4d ",personal.fia  );
+	gotoxy(x+15,y);
+	printf( "Mes : %2d ",personal.fim  );
+	gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.fid  );
+		y=y+1;
+	gotoxy(x,y);
+	printf( "Usuario : %8s ",personal.usuario  );
+	y=y+1;
+	 gotoxy(x+10, y);
+	printf(" MODIFICACI\340N DE DATOS");	
+	y=y+1;
+    gotoxy(x,y);	
+	printf( "A\244o  : %4d ",personal.FManio );
+	gotoxy(x+15,y);	
+	printf( "Mes : %2d ",personal.FMmes );
+    gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.FMdia);
+	y=y+1;
+	gotoxy(x,y);
+	printf( "USUARIO  : %8s ",personal.usuarioM );
+	y=y+1;
+	 gotoxy(x+10, y);
+	printf(" ELIMINACI\340N DE DATOS");
+	y=y+1;
+	gotoxy(x,y);
+	printf( "A\244o  : %4d ",personal.FEanio  );
+	gotoxy(x+15,y);
+	printf( "Mes : %2d ",personal.FMdia  );
+	gotoxy(x+25,y);
+	printf( "D\241a : %2d ",personal.FEdia);
+		y=y+1;
+	gotoxy(x,y);
+	printf( "USUARIO : %8s ",personal.usuarioE );
+	y=y+2;
+    gotoxy(x,y);
+	system("pause");
+	if ( (Bandera==1)) {
+		system ("cls");
+		y=3;	
+ 		x=10;
+		cuadro(2,2,78,25);
+	}
+
+  }
+	
+	
+		}
+	
+	}
+	    if  ((feof(archivo_U3) != 0)&&(Bandera==0)){// final de archivo
+	    y=12;	
+ 		x=10;
+		cuadro(2,2,78,25); 
+		y=y+1;
+    	gotoxy(x,y);
+		printf( "NO EXISTE MAQUINA ");
+		y=y+1;
+    	gotoxy(x,y);
+		system("pause");
+	}	
+	    if (fclose(archivo_U3)!= 0)//cierra el archivo  personal.txt
+				printf( "Problemas al cerrar el fichero\n" );	
+	   
+	   }
+	   
+	   
+
+ /*  *********** Menu  AUDITORIA ******************/           
+void AUDITORIA()
+{
+    
+int opc2,SS;
+SS=1;
+    while(SS<=5){
+    
+ 		
+ system ("cls");
+ cuadro(2,2,78,24); 
+y=3;
+	/*x es para la posicion en horizontal y Y para el vertical*/
+y=y+1;    
+	fecha();
+    gotoxy(10,y);
+    printf( "Hora %2i:%2i ",Hor,Min );
+    gotoxy(50,y);
+	printf( "Caracas, %2i / %2i /  %4i",dia,mes,anio );
+x=10;
+y=y+2;	
+	gotoxy(x,y);
+ 
+	printf (" *********** Menu de Hist\242rico Opciones *****************");  
+	x=20;
+  y=y+2;
+	gotoxy(x, y);
+     printf(" Mostrar Hist\242rico                  Opci\242n 1");
+    y=y+2;
+	gotoxy(x, y);
+    printf("  Mostrar un valor  de Hist\242rico     Opci\242n 2");
+    y=y+2;
+	gotoxy(x, y);
+    printf("  Regresar                              Opci\242n 3");  
+    y=y+2;
+	gotoxy(x, y);
+	 printf("  Ingresar una opci\242n:  ");
+        scanf("%i",&opc2);
+        switch(opc2)
+        {
+            case 1:
+            Historico_per();
+               
+                break;
+                case 2:
+            Historico_per_Una();
+               
+                break;
+            case 3:
+               
+               SS=10;
+                break;
+ 
+            default:
+            x=20;
+   			y=y+2;	
+			gotoxy(x,y);
+            printf("Opcion no disponible");
+            x=20;
+   			y=y+2;	
+			gotoxy(x,y);
+                system("pause");
+                break;
+        }
+    }
+}

@@ -1,0 +1,329 @@
+body{
+
+    overflow-y: auto;
+
+
+}
+
+.cintillo {
+    width: 100%;
+    height: 12vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    z-index: 1000; /* Coloca el header encima de otros elementos */
+    background-color: white;
+}
+
+.cintillo img {
+    height: 12vh;
+}
+
+
+header{
+
+    width: 100%;
+    background-color: #245b98;
+    
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    
+    
+}
+
+nav {
+    width: 65%; /* Ajusta según el diseño deseado */
+    display: flex;
+    justify-content: space-between; /* Espaciado entre elementos */
+    align-items: center;
+    background-color: #245b98;
+    
+}
+
+.logonizq{
+
+    
+    width: 20%;
+
+    margin-left: 10%;
+}
+    
+.logonizq img{
+    
+    height: 50px;
+    
+}
+
+.nizq, .nder {
+        display: flex;
+
+}
+    
+
+
+
+nav ul{
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px; /* Espacio entre elementos */
+
+
+}
+
+nav li{
+
+    margin-right: 10px;
+    list-style: none;
+    
+     
+}
+
+nav li a{
+    text-decoration: none;
+    color: white; /* Ajusta según tu diseño */
+    font-size: 16px;
+
+}
+
+nav .nder li{
+    
+   margin-top: 0px;
+
+
+}
+nav .nder{
+width: 12%;
+text-align: center;
+
+
+
+}
+nav .nizq{
+    width: 25%;
+    max-height: 9vh;
+    
+    text-align: center;
+    
+}
+
+nav .nizq li{
+    margin-top: 0px;
+
+}
+
+nav li:hover{
+
+    transform: scale(1.2);
+    transition: transform 0.3s ease-in-out;
+    text-decoration: underline; 
+    
+}
+
+.ini a {
+    font-weight: bold; /* Destaca el botón de inicio de sesión */
+}
+
+/* MEDIO */
+
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    background-color: #f4f4f4;
+}
+
+.contcent {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    overflow: visible;
+}
+
+/* Secciones laterales ocultas */
+.izq{
+    width: 250px;
+    height: auto;
+    padding: 15px;
+    background-color: #0056b3;
+    color: white;
+    position: fixed;
+    top: 0;
+    margin-top: 180px;
+    transition: transform 0.4s ease-in-out;
+}
+
+.der{
+
+    width: 250px;
+    height: auto;
+    padding: 15px;
+    background-color: #0056b3;
+    
+    color: white;
+    position: fixed;
+    top: 0;
+    margin-top: 180px;
+    transition: transform 0.4s ease-in-out;
+
+}
+
+.izq {
+    
+    left: -280px; /* Oculto por defecto */
+}
+
+.der a{
+    list-style: none;
+    color: white;
+    text-decoration: none;
+}
+
+.der {
+    right: -280px; /* Oculto por defecto */
+    
+}
+
+
+/* Sección central */
+.mid {
+    max-width: 500px;
+    min-height: 376px;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    transform: translateX(85%);
+    padding: 0;
+    
+}
+
+.informaciones {
+    
+    
+    
+    width: 100%;
+    min-height: 376px;
+    justify-content: center;
+    justify-items: center;
+    
+    
+
+}
+
+.informaciones img {
+    
+    
+    max-width: 60%; /* La imagen será más pequeña pero mantendrá su escala */
+    height: auto; /* Ajuste automático sin distorsión */
+    margin-left: 95px;
+    
+}
+
+.texto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.6); /* Fondo semitransparente sobre la imagen */
+    color: white;
+    font-size: 16px;
+    text-align: center;
+}
+
+
+
+
+
+
+/* Botones para mostrar las secciones laterales */
+button {
+    
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+
+}
+
+button:hover {
+    background: #003d80;
+}
+
+.btn-left {
+    
+    line-height: 20px; /* Espacio fijo de 20px entre líneas */
+    position: fixed;
+    border-radius: 50px;
+    left: -30px;
+    padding-left: 40px;
+    
+}
+
+.btn-right {
+    right: -30px;
+    line-height: 20px;
+    border-radius: 50px;
+    padding-right: 40px;
+    position: fixed;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ABAJO */
+.footerup{
+background-color: chartreuse;
+height: 6vh;
+position: fixed;
+bottom: 56px;
+width: 100%;
+
+}
+
+footer{
+
+width: 100%;
+background-color: chocolate;
+height: 10vh;
+position: fixed;
+bottom: 0px;
+
+}
+
+.arriba{
+
+position: relative;
+top:0px;
+width: 100%;
+z-index: 1000; /* Coloca el header encima de otros elementos */
+
+}
+
+
+
+

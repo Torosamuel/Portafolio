@@ -1,0 +1,26 @@
+.formularioContainer{
+
+display: flex;
+justify-content: center;
+text-align: center;
+
+}
+
+form{
+	padding: 5;
+
+}
+
+.input-group-prepend{
+
+background: transparent;
+
+}
+
+.input-group-text{
+
+background: transparent;
+
+
+
+}

@@ -1,0 +1,110 @@
+.contenedorprofesores{
+
+display: flex;
+height: 580px;
+margin: auto;
+margin-top: 20px;
+
+
+
+}
+
+.div-derecho{
+
+height: 100%;
+width: 30%;
+text-align: center;
+/*border: 1px solid black;*/
+}
+
+.status{
+
+	margin-top: 30px;
+	border: 1px solid #EAE6E6;
+	border-radius: 6px;
+	display: flex;
+	width: 50%;
+	margin-left: 67px;
+	height: 45px;
+	background: #EAE6E6;
+
+
+}
+
+
+
+.statusicon i{
+
+	margin-top: 17px;
+	margin-left: 10px;
+	margin-right: 10px;
+	margin-bottom: 0;
+	font-size: 12px;
+	color: green;
+
+}
+
+.statususer{
+display: flex;
+margin-top: 0;
+
+}
+
+.statususer i{
+
+	margin: auto;
+	font-size: 20px;
+	margin-top: -1px;
+	display: flex;
+	margin-right: 5px;
+
+}
+
+.statususer p{
+margin-top: 13px;
+	display: flex;
+}
+
+.div-izquierdo{
+
+height: 100%;
+width: 17%;
+text-align: center;
+/*border: 1px solid blue;*/
+}
+
+.menucito{
+	margin-left: 10px;
+	background: #9151c9;
+	margin-top: 15px;
+	width: 178px;
+	height: 30px;
+	border-radius: 3px;
+	padding-top: 7px;
+
+}
+
+.menucito a{
+	
+	font-size: 20px;
+	text-align: left;
+	color: white;
+	text-decoration: none;
+
+}
+
+.div-central{
+
+height: 100%;
+width: 60%;
+text-align: center;
+/*border: 1px solid red;*/
+
+}
+
+.div-central p{
+
+margin-top: 250px;
+font-size: 48px;
+
+}

@@ -1,0 +1,16 @@
+index.html
+
+<link rel="stylesheet" href="css/style.css">
+
+<li><a href="Portafolio/acerca de mi.html" target="blank">Acerca de mí</a></li>
+
+Acerca de mi
+
+<img src="img/Mi_Foto.png" width="480px" height="624" alt="Mi Foto">
+
+<link rel="stylesheet" href="css/style.css">
+
+Se le anexará la foto, y los iconos... Y lo que seria el backgraund del archivo index.
+
+
+

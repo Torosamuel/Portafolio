@@ -1,0 +1,55 @@
+<!-- stilos -->
+
+<head>
+
+<link rel="stylesheet" href="assets/CSS/CSSstudent.css">
+
+</head>
+
+<!--php includes  -->
+
+<?php $usuarios = ControladorFormulario::ctrSeleccionarRegistros(null, null); ?>
+<?php if(isset($_SESSION['respuesta'])): ?>
+ <?php require_once 'vistas/paginas/headerProfesor.php';?>
+<?php endif; ?>
+<!-- puro codigo html -->
+
+<section class="contenedorestudiantes">
+	
+<div class="div-izquierdo">
+
+	
+	
+
+</div>
+
+<div class="div-central">
+	<h1>cajta3</h1>
+	<p> Contenido de cajita3</p>
+
+
+</div>
+
+<div class="div-derecho">
+
+<h3><i class="fa-solid fa-hands-clapping"></i><?php echo "Bienvenid@ ".$_SESSION['respuesta']['nombre'];?></h3>
+
+	</h3>
+
+<div class="status">
+
+	<div class="statusicon">
+		
+		<i class="fa-solid fa-circle"></i> 
+	</div>
+	<div class="statususer">
+		<p><i class="fa-solid fa-circle-user"></i></i> Profesor </p>
+	</div>
+</div>
+
+</div>
+
+</section>
+
+
+
